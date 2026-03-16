@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教材一覧 | Study Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="container">
+    <section class="page-header">
+        <h2>教材一覧</h2>
+        <a class="button" th:href="@{/books/new}">教材登録</a>
+    </section>
+
+    <p class="flash-message" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+    <section class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>教材名</th>
+                <th>カテゴリ</th>
+                <th>状態</th>
+                <th>メモ</th>
+                <th>更新日時</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(books)}">
+                <td colspan="7">教材がまだ登録されていません。</td>
+            </tr>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.id}">1</td>
+                <td th:text="${book.title}">Java</td>
+                <td th:text="${book.category}">資格</td>
+                <td th:text="${book.status.label}">学習中</td>
+                <td th:text="${book.memo}">メモ</td>
+                <td th:text="${#temporals.format(book.updatedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 10:00</td>
+                <td>
+                    <div class="action-row">
+                        <a class="button secondary" th:href="@{/books/{id}/edit(id=${book.id})}">編集</a>
+                        <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post"
+                              onsubmit="return confirm('この教材を削除しますか？');">
+                            <button class="button danger" type="submit">削除</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="siteHeader" class="site-header">
+    <div class="container header-inner">
+        <h1><a th:href="@{/}">Study Task Manager</a></h1>
+        <nav>
+            <a th:href="@{/}">ホーム</a>
+            <a th:href="@{/books}">教材</a>
+            <a th:href="@{/tasks}">タスク</a>
+            <a th:href="@{/records}">学習記録</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

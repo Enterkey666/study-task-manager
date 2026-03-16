@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホーム | Study Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+<main class="container">
+    <section class="page-header">
+        <h2>ホーム</h2>
+        <p>学習の進捗をシンプルに確認できるダッシュボードです。</p>
+    </section>
+
+    <section class="card-grid">
+        <article class="card summary-card">
+            <h3>未完了タスク</h3>
+            <p class="summary-value" th:text="${summary.incompleteTaskCount}">0</p>
+        </article>
+        <article class="card summary-card">
+            <h3>今日の学習時間</h3>
+            <p class="summary-value"><span th:text="${summary.todayStudyMinutes}">0</span> 分</p>
+        </article>
+        <article class="card summary-card">
+            <h3>今月の学習時間</h3>
+            <p class="summary-value"><span th:text="${summary.monthlyStudyMinutes}">0</span> 分</p>
+        </article>
+        <article class="card summary-card">
+            <h3>教材数</h3>
+            <p class="summary-value" th:text="${summary.bookCount}">0</p>
+        </article>
+    </section>
+
+    <section class="card">
+        <h3>クイック操作</h3>
+        <div class="action-row">
+            <a class="button" th:href="@{/books/new}">教材登録</a>
+            <a class="button" th:href="@{/tasks/new}">タスク登録</a>
+            <a class="button" th:href="@{/records/new}">学習記録登録</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

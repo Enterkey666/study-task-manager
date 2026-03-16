@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    # 学習用として扱いやすいように、ファイル保存型の H2 を利用します。
+    url: jdbc:h2:file:./data/study-task-manager;MODE=MySQL;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      # MVP では起動時に必要なテーブル差分を自動反映します。
+      ddl-auto: update
+    # View で遅延ロードに頼らないようにして、N+1 を見つけやすくします。
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.example.studytaskmanager: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN
