@@ -1,0 +1,4 @@
+id,book_title,study_date,study_minutes,content
+1,Spring Boot3 入門,2026-03-01,60,Controllerを学習
+2,Spring Boot3 入門,2026-03-02,45,Serviceを学習
+3,Python 実践,2026-03-03,30,CSV集計を学習
